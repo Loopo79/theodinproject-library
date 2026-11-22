@@ -2,12 +2,6 @@ const libraryContainer = document.querySelector(".library-container");
 const submitButton = document.querySelector(
     ".form-container form button[type='submit']",
 );
-const clearButton = document.querySelector(
-    ".form-container form button[type='clear']",
-);
-const textInputs = document.querySelectorAll(
-    ".form-container form input[type='text']",
-);
 const bookNameInput = document.querySelector("#book-name");
 const bookAuthorInput = document.querySelector("#book-author");
 const bookYearInput = document.querySelector("#book-year");
@@ -100,12 +94,5 @@ submitButton.addEventListener("click", (e) => {
         bookGenre.trim(),
     );
     refreshLibraryContainer();
-    e.preventDefault();
-});
-
-clearButton.addEventListener("click", (e) => {
-    textInputs.forEach((textInput) => {
-        textInput.value = "";
-    });
     e.preventDefault();
 });
