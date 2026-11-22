@@ -7,7 +7,7 @@ const bookAuthorInput = document.querySelector("#book-author");
 const bookYearInput = document.querySelector("#book-year");
 const bookGenreInput = document.querySelector("#book-genre");
 
-const library = new Array();
+const library = [];
 
 function Book(name, author, year, genre) {
     this.id = crypto.randomUUID();
