@@ -42,6 +42,7 @@ body {
     height: 100%;
     text-align: center;
     align-content: center;
+    overflow-wrap: anywhere;
 }
 
 .book.read {
