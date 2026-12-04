@@ -74,7 +74,7 @@ function trimBookData(book) {
 }
 
 function validateBookData(book) {
-    return !(book.name == "" || book.authoor == "" || book.year == "");
+    return !(book.name == "" || book.author == "" || book.year == "");
 }
 
 submitButton.addEventListener("click", (e) => {
