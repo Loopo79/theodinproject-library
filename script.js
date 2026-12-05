@@ -1,7 +1,5 @@
 const libraryContainer = document.querySelector(".library-container");
-const submitButton = document.querySelector(
-    ".form-container form button[type='submit']",
-);
+const form = document.querySelector("form");
 const bookNameInput = document.querySelector("#book-name");
 const bookAuthorInput = document.querySelector("#book-author");
 const bookYearInput = document.querySelector("#book-year");
@@ -77,7 +75,7 @@ function validateBookData(book) {
     return !(book.name == "" || book.author == "" || book.year == "");
 }
 
-submitButton.addEventListener("click", (e) => {
+form.addEventListener("submit", (e) => {
     e.preventDefault();
 
     let book = new Book(
