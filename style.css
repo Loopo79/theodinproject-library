@@ -26,7 +26,7 @@ body {
     padding: 64px;
 }
 
-.library-container {
+.library-display {
     display: grid;
     grid: auto-flow 200px / repeat(auto-fit, 140px);
     gap: 16px;

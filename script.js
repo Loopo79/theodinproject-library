@@ -1,6 +1,6 @@
-const libraryContainer = document.querySelector(".library-container");
+const libraryDisplay = document.querySelector(".library-display");
 
-const libraryManager = new LibraryManager(new Library(), libraryContainer);
+const libraryManager = new LibraryManager(new Library(), libraryDisplay);
 
 const form = document.querySelector("form");
 const bookNameInput = document.querySelector("#book-name");
@@ -78,16 +78,16 @@ class Library {
 }
 
 class LibraryManager {
-    constructor(library, libraryContainer) {
+    constructor(library, LibraryDisplay) {
         this.library = library;
         console.log(this.library);
-        this.libraryContainer = libraryContainer;
+        this.LibraryDisplay = LibraryDisplay;
     }
 
     add(book) {
         this.library.add(book);
 
-        this.libraryContainer.appendChild(this.#createBookElement(book));
+        this.LibraryDisplay.appendChild(this.#createBookElement(book));
     }
 
     #bookClickHandler(e) {
@@ -107,7 +107,7 @@ class LibraryManager {
 
         this.library.removeBook(bookElement.dataset.id);
 
-        this.libraryContainer.removeChild(bookElement);
+        this.LibraryDisplay.removeChild(bookElement);
     }
 
     #createBookElement(book) {
