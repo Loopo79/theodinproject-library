@@ -12,7 +12,7 @@ function init() {
     form.addEventListener("submit", (e) => {
         e.preventDefault();
 
-        let book = new Book(
+        const book = new Book(
             bookNameInput.value,
             bookAuthorInput.value,
             bookYearInput.value,
