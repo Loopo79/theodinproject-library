@@ -1,11 +1,12 @@
 const libraryContainer = document.querySelector(".library-container");
+
+const libraryManager = new LibraryManager(new Library(), libraryContainer);
+
 const form = document.querySelector("form");
 const bookNameInput = document.querySelector("#book-name");
 const bookAuthorInput = document.querySelector("#book-author");
 const bookYearInput = document.querySelector("#book-year");
 const bookGenreInput = document.querySelector("#book-genre");
-
-const libraryManager = new LibraryManager(new Library(), libraryContainer);
 
 form.addEventListener("submit", (e) => {
     e.preventDefault();
