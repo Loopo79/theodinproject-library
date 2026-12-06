@@ -48,7 +48,7 @@ class Book {
     }
 
     static validate(book) {
-        return !(book.name == "" || book.author == "" || book.year == "");
+        return !(book.name === "" || book.author === "" || book.year === "");
     }
 
     trim() {
