@@ -1,27 +1,29 @@
-const libraryDisplay = document.querySelector(".library-display");
+function init() {
+    const libraryDisplay = document.querySelector(".library-display");
 
-const libraryManager = new LibraryManager(new Library(), libraryDisplay);
+    const libraryManager = new LibraryManager(new Library(), libraryDisplay);
 
-const form = document.querySelector("form");
-const bookNameInput = document.querySelector("#book-name");
-const bookAuthorInput = document.querySelector("#book-author");
-const bookYearInput = document.querySelector("#book-year");
-const bookGenreInput = document.querySelector("#book-genre");
+    const form = document.querySelector("form");
+    const bookNameInput = document.querySelector("#book-name");
+    const bookAuthorInput = document.querySelector("#book-author");
+    const bookYearInput = document.querySelector("#book-year");
+    const bookGenreInput = document.querySelector("#book-genre");
 
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
 
-    let book = new Book(
-        bookNameInput.value,
-        bookAuthorInput.value,
-        bookYearInput.value,
-        bookGenreInput.value,
-    );
+        let book = new Book(
+            bookNameInput.value,
+            bookAuthorInput.value,
+            bookYearInput.value,
+            bookGenreInput.value,
+        );
 
-    if (Book.validate(book) == false) return;
+        if (Book.validate(book) == false) return;
 
-    libraryManager.add(book);
-});
+        libraryManager.add(book);
+    });
+}
 
 class Book {
     static className = "book";
@@ -78,16 +80,16 @@ class Library {
 }
 
 class LibraryManager {
-    constructor(library, LibraryDisplay) {
+    constructor(library, libraryDisplay) {
         this.library = library;
         console.log(this.library);
-        this.LibraryDisplay = LibraryDisplay;
+        this.libraryDisplay = libraryDisplay;
     }
 
     add(book) {
         this.library.add(book);
 
-        this.LibraryDisplay.appendChild(this.#createBookElement(book));
+        this.libraryDisplay.appendChild(this.#createBookElement(book));
     }
 
     #bookClickHandler(e) {
@@ -107,7 +109,7 @@ class LibraryManager {
 
         this.library.removeBook(bookElement.dataset.id);
 
-        this.LibraryDisplay.removeChild(bookElement);
+        this.libraryDisplay.removeChild(bookElement);
     }
 
     #createBookElement(book) {
@@ -129,3 +131,5 @@ class LibraryManager {
         return bookElement;
     }
 }
+
+init();
