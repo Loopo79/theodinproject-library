@@ -19,7 +19,7 @@ function init() {
             bookGenreInput.value,
         );
 
-        if (Book.validate(book) == false) return;
+        if (!Book.validate(book)) return;
 
         libraryManager.add(book);
     });
@@ -42,9 +42,7 @@ class Book {
     }
 
     static findById(id) {
-        return function (book) {
-            return book.id === id;
-        };
+        return (book) => book.id === id;
     }
 
     static validate(book) {
