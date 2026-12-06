@@ -5,6 +5,23 @@ const bookAuthorInput = document.querySelector("#book-author");
 const bookYearInput = document.querySelector("#book-year");
 const bookGenreInput = document.querySelector("#book-genre");
 
+const libraryManager = new LibraryManager(new Library(), libraryContainer);
+
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    let book = new Book(
+        bookNameInput.value,
+        bookAuthorInput.value,
+        bookYearInput.value,
+        bookGenreInput.value,
+    );
+
+    if (Book.validate(book) == false) return;
+
+    libraryManager.add(book);
+});
+
 class Book {
     static className = "book";
     static readClassName = "book read";
@@ -111,20 +128,3 @@ class LibraryManager {
         return bookElement;
     }
 }
-
-const libraryManager = new LibraryManager(new Library(), libraryContainer);
-
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    let book = new Book(
-        bookNameInput.value,
-        bookAuthorInput.value,
-        bookYearInput.value,
-        bookGenreInput.value,
-    );
-
-    if (Book.validate(book) == false) return;
-
-    libraryManager.add(book);
-});
