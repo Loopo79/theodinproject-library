@@ -7,28 +7,30 @@ const bookGenreInput = document.querySelector("#book-genre");
 
 const library = [];
 
-function Book(name, author, year, genre) {
-    this.id = crypto.randomUUID();
-    this.name = name;
-    this.author = author;
-    this.year = year;
-    this.genre = genre;
-    this.hasRead = false;
+class Book {
+    static className = "book";
+    static readClassName = "book read";
+    static unreadClassName = "book";
+
+    constructor(name, author, year, genre) {
+        this.id = crypto.randomUUID();
+        this.name = name;
+        this.author = author;
+        this.year = year;
+        this.genre = genre;
+        this.hasRead = false;
+    }
+
+    static findById(id) {
+        return function (book) {
+            return book.id === id;
+        };
+    }
+
+    toggleHasRead() {
+        this.hasRead = !this.hasRead;
+    }
 }
-
-Book.className = "book";
-Book.readClassName = "book read";
-Book.unreadClassName = "book";
-
-Book.prototype.toggleHasRead = function () {
-    this.hasRead = !this.hasRead;
-};
-
-Book.findById = function (id) {
-    return function (book) {
-        return book.id === id;
-    };
-};
 
 function bookClickHandler(e) {
     const bookElement = e.currentTarget;
