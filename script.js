@@ -5,8 +5,6 @@ const bookAuthorInput = document.querySelector("#book-author");
 const bookYearInput = document.querySelector("#book-year");
 const bookGenreInput = document.querySelector("#book-genre");
 
-const library = [];
-
 class Book {
     static className = "book";
     static readClassName = "book read";
@@ -19,6 +17,8 @@ class Book {
         this.year = year;
         this.genre = genre;
         this.hasRead = false;
+
+        this.trim();
     }
 
     static findById(id) {
@@ -27,55 +27,92 @@ class Book {
         };
     }
 
+    static validate(book) {
+        return !(book.name == "" || book.author == "" || book.year == "");
+    }
+
+    trim() {
+        this.name = this.name.trim();
+        this.author = this.author.trim();
+        this.year = this.year.trim();
+        this.genre = this.genre.trim();
+    }
+
     toggleHasRead() {
         this.hasRead = !this.hasRead;
     }
 }
 
-function bookClickHandler(e) {
-    const bookElement = e.currentTarget;
-    const book = library.find(Book.findById(bookElement.dataset.id));
+class Library {
+    library = [];
 
-    book.toggleHasRead();
+    add(book) {
+        this.library.push(book);
+    }
 
-    bookElement.className = book.hasRead
-        ? Book.readClassName
-        : Book.unreadClassName;
+    removeBook(id) {
+        this.library.splice(this.library.findIndex(Book.findById(id)), 1);
+    }
+
+    findBook(id) {
+        return this.library.find(Book.findById(id));
+    }
 }
 
-function bookDoubleClickHandler(e) {
-    const bookElement = e.currentTarget;
+class LibraryManager {
+    constructor(library, libraryContainer) {
+        this.library = library;
+        console.log(this.library);
+        this.libraryContainer = libraryContainer;
+    }
 
-    library.splice(library.findIndex(Book.findById(bookElement.dataset.id)), 1);
+    add(book) {
+        this.library.add(book);
 
-    libraryContainer.removeChild(bookElement);
+        this.libraryContainer.appendChild(this.#createBookElement(book));
+    }
+
+    #bookClickHandler(e) {
+        const bookElement = e.currentTarget;
+        console.log(this.library);
+        const book = this.library.findBook(bookElement.dataset.id);
+
+        book.toggleHasRead();
+
+        bookElement.className = book.hasRead
+            ? Book.readClassName
+            : Book.unreadClassName;
+    }
+
+    #bookDoubleClickHandler(e) {
+        const bookElement = e.currentTarget;
+
+        this.library.removeBook(bookElement.dataset.id);
+
+        this.libraryContainer.removeChild(bookElement);
+    }
+
+    #createBookElement(book) {
+        const bookElement = document.createElement("div");
+
+        bookElement.className = Book.className;
+        bookElement.dataset.id = book.id;
+        bookElement.innerText = book.name;
+
+        bookElement.addEventListener(
+            "click",
+            this.#bookClickHandler.bind(this),
+        );
+        bookElement.addEventListener(
+            "dblclick",
+            this.#bookDoubleClickHandler.bind(this),
+        );
+
+        return bookElement;
+    }
 }
 
-function createBookElement(book) {
-    const bookElement = document.createElement("div");
-
-    bookElement.className = Book.className;
-    bookElement.dataset.id = book.id;
-    bookElement.innerText = book.name;
-
-    bookElement.addEventListener("click", bookClickHandler);
-    bookElement.addEventListener("dblclick", bookDoubleClickHandler);
-
-    return bookElement;
-}
-
-function trimBookData(book) {
-    book.name = book.name.trim();
-    book.author = book.author.trim();
-    book.year = book.year.trim();
-    book.genre = book.genre.trim();
-
-    return book;
-}
-
-function validateBookData(book) {
-    return !(book.name == "" || book.author == "" || book.year == "");
-}
+const libraryManager = new LibraryManager(new Library(), libraryContainer);
 
 form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -87,11 +124,7 @@ form.addEventListener("submit", (e) => {
         bookGenreInput.value,
     );
 
-    book = trimBookData(book);
+    if (Book.validate(book) == false) return;
 
-    if (validateBookData(book) == false) return;
-
-    library.push(book);
-
-    libraryContainer.appendChild(createBookElement(book));
+    libraryManager.add(book);
 });
